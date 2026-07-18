@@ -183,7 +183,7 @@ export default function Datapad() {
 function TitleScreen({ onStart, onHow }) {
   return (
     <div className="card title-screen">
-      <Art name="region_base.jpg" alt="A hand-drawn parchment map of Texas split into its four natural regions" className="hero-art" />
+      <Art name="parchment-texture.jpg" alt="An aged parchment texture, the backdrop for the four-region Texas map" className="hero-art" />
       <h1 className="game-title">Region Rush</h1>
       <p className="tagline">Four regions. Twelve drops. Know your Texas.</p>
       <p className="title-blurb">

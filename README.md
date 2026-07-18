@@ -67,16 +67,21 @@ alongside the ones Statehood Showdown added (`questionsPerChapter`,
 
 ## The map (`client/src/components/shared/RegionMap.jsx`)
 
-Inline SVG, **viewBox `0 0 720 760`** (aspect ~0.947:1, slightly portrait — echoes
-Texas's near-square footprint). Four hand-plotted region polygons, laid out to
-roughly match real geography (Mountains and Basins as a west strip with an El Paso
-point and a Big Bend bulge; Great Plains as the Panhandle rectangle up top; North
-Central Plains as a band below/right; Coastal Plains as the large east/south).
-A blank parchment/map texture at `assets/images/region_base.jpg` (also copied to
-`client/public/assets/images/region_base.jpg`) is wired as an `<image>` backdrop —
-generated via Higgsfield (`nano_banana_pro`, cropped/resized to 1080×1140 to match
-the viewBox aspect, ~229 KB JPEG). The 28 tiles reuse **6 line icons** (peak /
-city / canyon / river / coast / fact) instead of 28 raster images.
+Inline SVG, **viewBox `0 0 820 760`**. The four region polygons are **shared with
+"Read the Map: Four Regions"** (the Unit 8 study app this game is the warm-up twin
+of) — lifted verbatim from that app's own post-deploy accuracy-audited geometry
+(equirectangular projection documented in that app's `index.html`), so a student
+recognizes the same region shapes in both apps. Re-verified independently here via
+point-in-polygon against 15 real landmark coordinates before adoption. The
+parchment backdrop at `assets/images/parchment-texture.jpg` (also copied to
+`client/public/assets/images/parchment-texture.jpg`) is the **same shared asset**
+Read the Map (and Border Dispute Map before it) uses — reused directly, not
+regenerated. The 28 tiles reuse **6 line icons** (peak / city / canyon / river /
+coast / fact) instead of 28 raster images.
+
+If Read the Map's geometry is ever re-audited again, re-lift the polygons here too
+— see `RegionMap.jsx`'s header comment for the exact source of truth and the
+projection formula.
 
 ## Run locally
 
@@ -107,6 +112,6 @@ redeploy; hard-refresh clears the Wix iframe cache.
 
 Images resolve through `client/public/assets/images/`. Missing files degrade to a
 styled placeholder, so the game is playable art-or-no-art. Per the spec the art
-budget is deliberately light: `region_base.jpg` (the blank four-region parchment
-map backdrop, generated later to match the `0 0 720 760` viewBox) and the reused
-tile icons. No per-tile art is needed — the six SVG icons cover all 28 tiles.
+budget is deliberately light: `parchment-texture.jpg` (shared with Read the Map
+and Border Dispute Map — no new Higgsfield generation needed) and the reused tile
+icons. No per-tile art is needed — the six SVG icons cover all 28 tiles.

@@ -1,28 +1,39 @@
 // RegionMap.jsx — the four-region Texas map that IS the game board (replaces the
-// serpentine Board from Statehood Showdown). Geometry is derived from real
-// lon/lat (projection x = (lon+106.65)/13.15*700+10, y = (36.5-lat)/10.7*700+30)
-// along the standard TEKS four-region boundaries, so it's not just four "honest
-// chunks" — it's accurate enough that real cities land in their real region:
-//   • Mountains and Basins — ONLY the far-west Trans-Pecos corner, west of the
-//     Pecos River (El Paso point, Big Bend dip to the south).
-//   • Great Plains — the Panhandle PLUS the Llano Estacado/Caprock and the
-//     Edwards Plateau, running south to the Balcones Escarpment (so Lubbock and
-//     Amarillo both land inside it, not just the Panhandle rectangle).
-//   • North Central Plains — the Cross Timbers band between the Caprock/Balcones
-//     line and a Fort Worth–Waco line (Fort Worth and Abilene land inside it).
-//   • Coastal Plains — everything east/south of that line to the Gulf and Rio
-//     Grande (Dallas, on the blackland prairie, and Austin, near the Balcones
-//     edge, both land here — the game's deliberate "Dallas trap" and Austin
-//     edge-case are literally true on this map, not just in the feedback text).
-// Verified with a point-in-polygon check against 14 real landmark coordinates
-// plus a label-overlap check before landing (see build history).
+// serpentine Board from Statehood Showdown).
 //
-// viewBox is 0 0 720 760 (aspect ~0.947:1, slightly portrait, echoing Texas's
-// near-square footprint). The blank parchment/map texture at
-// client/public/assets/images/region_base.jpg is drawn as an <image> backdrop
-// (Higgsfield-generated, 1080×1140, matches this viewBox's aspect). Hand-plotted
-// region polygons are drawn on top in an ink-line style with hover/armed/verdict
-// states.
+// GEOMETRY IS SHARED WITH "Read the Map: Four Regions" (the Unit 8 Pattern B
+// study app this game is the "warm-up twin" of — spec §3: "reuse the Read the
+// Map app's base for visual consistency"). Both apps were built independently
+// on 2026-07-18 and initially diverged; this file was reconciled afterward to
+// lift Read the Map's polygons VERBATIM (including its own post-deploy
+// accuracy audit fixes) so a student recognizes the same region shapes in both
+// apps. Source of truth for the geometry: `Read the Map Four Regions App/index.html`
+// — if that app's polygons change again, re-lift them here too, don't drift.
+//
+// Read the Map's documented projection (equirectangular, cosine-corrected for
+// ~31°N): lonMin=-106.5, latMax=36.5, scaleY=64, scaleX=scaleY*0.86, originX=52,
+// originY=40; x = originX+(lon-lonMin)*scaleX, y = originY+(latMax-lat)*scaleY.
+// viewBox 0 0 820 760 (matches Read the Map's, NOT this file's own prior 720×760
+// — do not reintroduce the old viewBox, every downstream coordinate assumes 820).
+//
+// Boundaries encoded (standard TEKS four-region map, audited): Mountains and
+// Basins = only the far-west Trans-Pecos corner, west of the Pecos River;
+// Great Plains = the Panhandle PLUS the Llano Estacado/Caprock and the Edwards
+// Plateau, running south to the Balcones Escarpment (so Lubbock/Amarillo land
+// inside it, and Austin sits right at its southern tip — the "Balcones edge"
+// feedback line is literally true here); North Central Plains = the Cross
+// Timbers band between the Caprock/Balcones line and a Fort Worth–Waco line;
+// Coastal Plains = everything east/south of that to the Gulf and Rio Grande
+// (Dallas, on the blackland prairie, lands here — the "Dallas trap" is
+// literally true on the map, not just in the feedback text).
+// Re-verified independently with a point-in-polygon check against 15 real
+// landmark coordinates (14 direct + Brazos River) before adoption — all pass.
+//
+// The parchment texture at client/public/assets/images/parchment-texture.jpg
+// is the SAME shared asset Read the Map (and Border Dispute Map before it)
+// uses — reused directly, not regenerated, per the established "check sibling
+// apps before generating new art" practice. Hand-plotted region polygons are
+// drawn on top in an ink-line style with hover/armed/verdict states.
 //
 // INTERACTION: tap-to-select-then-tap-to-place is the PRIMARY interaction, so it
 // works identically by mouse, touch, and keyboard. When a tile is "picked up"
@@ -31,31 +42,37 @@
 // (0..3), which the server reads as choiceIndex. Color is never the only signal:
 // a placed region also shows a ✓/✗ mark and (on a miss) the true home pulses.
 
-const VIEWBOX = { w: 720, h: 760 };
+const VIEWBOX = { w: 820, h: 760 };
 
 // Region polygons, in FIXED canonical order (index = choiceIndex the server grades).
-// Adjacent polygons share vertices so the four chunks tile cleanly. Derived from
-// real geography (see header) and verified by point-in-polygon against 14 real
-// landmarks — do not hand-tweak a vertex without re-running that check.
+// Lifted VERBATIM from Read the Map's audited geometry (see header) — do not
+// hand-tweak a vertex here without re-running the point-in-polygon check AND
+// updating Read the Map's copy to match, or the two apps will drift again.
 const SHAPES = {
   mountains_basins:
-    '13,324 146,324 210,395 281,469 199,511 131,484 18,339',
+    '52,344 52,328 189.6,328 299.7,392 327.2,456 338.2,475.2 272.2,470.1 230.9,504 167.6,484.2',
   great_plains:
-    '202,30 364,30 364,157 311,324 340,360 484,436 444,493 306,498 281,469 210,395 146,324 201,324',
+    '241.9,40 354.7,40 354.7,168 338.2,264 327.2,328 327.2,340.8 505,340.8 510,388 528,432 485,487 360.2,497 338.2,475.2 327.2,456 299.7,392 189.6,328 241.9,328',
   north_central_plains:
-    '364,157 513,200 518,357 484,436 340,360 311,324',
+    '354.7,40 409.8,40 409.8,164.2 464.8,180.8 519.8,206.4 558.4,216 558.4,340.8 327.2,340.8 327.2,328 338.2,264 354.7,168',
   coastal_plains:
-    '513,200 681,223 691,475 620,565 505,728 380,619 306,498 444,493 484,436 518,357',
+    '558.4,216 602.4,206.4 740,225.6 740,360 756.5,436.8 751,475.2 685,520 602.4,558.4 552.9,628.8 566.6,715.2 437.3,616 360.2,497 485,487 528,432 510,388 505,340.8 558.4,340.8',
 };
 
-// Label anchor + wrapped name lines per region (client-fixed; the map geometry
-// is client-owned, unlike the region *names/order*, which also arrive in meta).
-// Anchors verified inside their own polygon; label boxes verified non-overlapping.
+// Label anchor + wrapped name lines per region (client-owned — this game always
+// shows region names on the map, unlike Read the Map's click-to-open panels, so
+// these anchors are computed here, not lifted). Each anchor is the polygon's
+// "pole of inaccessibility" (point of maximum clearance from every edge) via a
+// grid search, EXCEPT Great Plains, which is deliberately anchored in its
+// northern Panhandle block (where Amarillo/Lubbock/Palo Duro Canyon actually
+// are) rather than the geometrically-widest southern Edwards Plateau lobe, so
+// the label sits near the content students associate with it. All four verified
+// inside their own polygon; all four label boxes verified non-overlapping.
 const LABELS = {
-  mountains_basins:     { cx: 160, cy: 420, lines: ['Mountains', 'and Basins'] },
-  great_plains:         { cx: 272, cy: 225, lines: ['Great Plains'] },
-  north_central_plains: { cx: 420, cy: 280, lines: ['North Central', 'Plains'] },
-  coastal_plains:       { cx: 555, cy: 470, lines: ['Coastal Plains'] },
+  mountains_basins:     { cx: 208, cy: 421, lines: ['Mountains', 'and Basins'] },
+  great_plains:         { cx: 299, cy: 96,  lines: ['Great Plains'] },
+  north_central_plains: { cx: 426, cy: 256, lines: ['North Central', 'Plains'] },
+  coastal_plains:       { cx: 639, cy: 416, lines: ['Coastal Plains'] },
 };
 
 const EMOJI = {
@@ -87,7 +104,7 @@ export default function RegionMap({ regions, armed = false, disabled = false, fl
       {/* parchment fallback under the (not-yet-generated) map texture */}
       <rect x="0" y="0" width={VIEWBOX.w} height={VIEWBOX.h} className="map-parchment" />
       <image
-        href="/assets/images/region_base.jpg"
+        href="/assets/images/parchment-texture.jpg"
         x="0" y="0" width={VIEWBOX.w} height={VIEWBOX.h}
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
