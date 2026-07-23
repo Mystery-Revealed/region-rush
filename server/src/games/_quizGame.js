@@ -145,7 +145,16 @@ export function createQuizGame({
     sides: [side],
     totalActions: serve,
     chapterCount: CHAPTER_COUNT,
-    meta,
+    meta: {
+      ...meta,
+      // Round labels + the questions-per-round rule, so the client can derive
+      // "which round does this feedback belong to" from the resolution's own
+      // stepIndex (race-proof) instead of eventCard/turn, which the server pushes
+      // ahead to the NEXT round in the same batch as a round-ending resolution
+      // (see MatchView).
+      stepsPerChapter: questionsPerChapter,
+      chapters: legs.map((l) => ({ title: l.title, date: l.date })),
+    },
 
     // Only ever solo here; one human side, no AI rival.
     initMatch() {

@@ -23,9 +23,27 @@ export default function MatchView({ state, dispatch }) {
   const regions = meta?.regions || [];
   const march = match.map?.march || { correct: 0, answered: 0, serve: meta?.serve || 12 };
 
-  // The "current round" — during a round's last feedback the next flash card is
-  // already queued, so prefer it (matches the transition the student sees).
-  const round = eventCard?.chapter || turn?.chapter;
+  // The "current round" — race-proof. The server pushes the NEXT round's
+  // chapter:event AND its first turn:begin synchronously with the CURRENT
+  // round's LAST turn:resolution — it doesn't wait for the student to dismiss
+  // anything. So while a round-ending drop's feedback is on screen, eventCard
+  // AND turn have BOTH already raced ahead, and preferring either would make
+  // the chip (and the round timer's fresh clock) jump one round early. Only
+  // feedback.stepIndex is baked into the feedback payload itself and can't
+  // race — derive the round from it (same questions-per-round rule the server's
+  // chapterOf uses). Once feedback is dismissed, eventCard/turn are exactly
+  // what's on screen next, so THEIR chapter is what should show.
+  const chapters = meta?.chapters || [];
+  const stepsPerChapter = meta?.stepsPerChapter || 2;
+  const roundIndexFor = (stepIndex) =>
+    Math.min(Math.floor(stepIndex / stepsPerChapter), chapters.length - 1);
+  const liveRoundIndex = feedback ? roundIndexFor(feedback.stepIndex)
+    : turn?.yourTurn ? roundIndexFor(turn.stepIndex)
+    : eventCard ? eventCard.chapter.index
+    : null;
+  const round = liveRoundIndex != null && chapters[liveRoundIndex]
+    ? { index: liveRoundIndex, count: chapters.length, ...chapters[liveRoundIndex] }
+    : (eventCard?.chapter || turn?.chapter); // fallback if meta.chapters is ever absent
   const roundIndex = round?.index ?? 0;
   const roundCount = round?.count ?? 3;
 
