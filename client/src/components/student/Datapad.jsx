@@ -236,7 +236,7 @@ function HowToPlay({ onBack }) {
         <li><b>Region</b> — a big area of land where the ground, weather, and life are alike.</li>
         <li><b>Landform</b> — a natural shape of the land, like a mountain, canyon, or plain.</li>
         <li><b>Cap Rock</b> — a tall cliff-like edge where the Great Plains drop down to the plains below.</li>
-        <li><b>Blackland prairie</b> — a belt of rich, dark soil in the Coastal Plains, great for farming.</li>
+        <li><b>Blackland prairie</b> — a belt of rich, dark soil that stretches from the North Central Plains into the Coastal Plains, great for farming.</li>
         <li><b>Basin</b> — a low bowl of land with mountains around it.</li>
       </ul>
       <button className="btn" onClick={onBack}>Back</button>

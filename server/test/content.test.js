@@ -54,8 +54,8 @@ test('every region has at least 3 items so each match can draw a balanced 3-per-
   for (const k of REGION_KEYS) {
     assert.ok(counts[k] >= perRegion, `${k} has ${counts[k]} (want >= ${perRegion})`);
   }
-  // Copy-pack pool shape: 7 / 6 / 6 / 9.
-  assert.deepEqual(REGION_KEYS.map((k) => counts[k]), [7, 6, 6, 9]);
+  // Pool shape: 7 / 6 / 7 / 8 (Dallas moved Coastal -> North Central 2026-12-19).
+  assert.deepEqual(REGION_KEYS.map((k) => counts[k]), [7, 6, 7, 8]);
 });
 
 test('expandItem shares one feedback line across all four regions', () => {

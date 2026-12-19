@@ -22,10 +22,11 @@
 // Plateau, running south to the Balcones Escarpment (so Lubbock/Amarillo land
 // inside it, and Austin sits right at its southern tip — the "Balcones edge"
 // feedback line is literally true here); North Central Plains = the Cross
-// Timbers band between the Caprock/Balcones line and a Fort Worth–Waco line;
-// Coastal Plains = everything east/south of that to the Gulf and Rio Grande
-// (Dallas, on the blackland prairie, lands here — the "Dallas trap" is
-// literally true on the map, not just in the feedback text).
+// Timbers band between the Caprock/Balcones line and a line running east of Dallas and Fort Worth, down to Waco;
+// Coastal Plains = everything east/south of that to the Gulf and Rio Grande.
+// Dallas and Fort Worth (the Metroplex) both sit in the North Central Plains —
+// the border was moved east of Dallas on 2026-12-19 to match Texas textbooks
+// (it used to put Dallas in the Coastal Plains).
 // Re-verified independently with a point-in-polygon check against 15 real
 // landmark coordinates (14 direct + Brazos River) before adoption — all pass.
 //
@@ -54,9 +55,9 @@ const SHAPES = {
   great_plains:
     '241.9,40 354.7,40 354.7,168 338.2,264 327.2,328 327.2,340.8 505,340.8 510,388 528,432 485,487 360.2,497 338.2,475.2 327.2,456 299.7,392 189.6,328 241.9,328',
   north_central_plains:
-    '354.7,40 409.8,40 409.8,164.2 464.8,180.8 519.8,206.4 558.4,216 558.4,340.8 327.2,340.8 327.2,328 338.2,264 354.7,168',
+    '354.7,40 409.8,40 409.8,164.2 464.8,180.8 519.8,206.4 558.4,216 602.4,206.4 621.8,209.1 640,277 558.4,340.8 327.2,340.8 327.2,328 338.2,264 354.7,168',
   coastal_plains:
-    '558.4,216 602.4,206.4 740,225.6 740,360 756.5,436.8 751,475.2 685,520 602.4,558.4 552.9,628.8 566.6,715.2 437.3,616 360.2,497 485,487 528,432 510,388 505,340.8 558.4,340.8',
+    '621.8,209.1 740,225.6 740,360 756.5,436.8 751,475.2 685,520 602.4,558.4 552.9,628.8 566.6,715.2 437.3,616 360.2,497 485,487 528,432 510,388 505,340.8 558.4,340.8 640,277',
 };
 
 // Label anchor + wrapped name lines per region (client-owned — this game always

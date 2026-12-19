@@ -32,7 +32,7 @@ Standing note (the "no fail state" box):
 - **Region** — a big area of land where the ground, weather, and life are alike.
 - **Landform** — a natural shape of the land, like a mountain, canyon, or plain.
 - **Cap Rock** — a tall cliff-like edge where the Great Plains drop down to the plains below.
-- **Blackland prairie** — a belt of rich, dark soil in the Coastal Plains, great for farming.
+- **Blackland prairie** — a belt of rich, dark soil that stretches from the North Central Plains into the Coastal Plains, great for farming.
 - **Basin** — a low bowl of land with mountains around it.
 
 ## The four regions (identity lines + fact banks)
@@ -54,6 +54,7 @@ These one-liners appear as region labels/tooltips on the map. The fact lists see
 
 ### 🐂 North Central Plains — "Rolling ranch country where the West begins."
 - Fort Worth is its famous city — people call it "where the West begins."
+- Dallas is Fort Worth's next-door neighbor, and it sits in this region too.
 - Abilene grew up here as a ranching and railroad town.
 - The Brazos River rolls right through it.
 - The Cross Timbers — strips of tough oak forest — stripe across it.
@@ -61,8 +62,7 @@ These one-liners appear as region labels/tooltips on the map. The fact lists see
 
 ### 🌊 Coastal Plains — "The broad east and south — the busy heart of Texas."
 - Most Texans live here — it holds the state's biggest cities and busiest ports.
-- Houston, San Antonio, and Dallas all sit in this region.
-- Dallas is on the blackland prairie — the Coastal Plains reach that far up.
+- Houston and San Antonio both sit in this region.
 - Austin sits near the Balcones line, right at the edge of the region.
 - Corpus Christi and Galveston sit on the Gulf, where beaches meet hurricane weather.
 - The Piney Woods — tall pine forests — fill the eastern edge.
@@ -71,7 +71,7 @@ These one-liners appear as region labels/tooltips on the map. The fact lists see
 ## The 28-item drag pool
 Rules for the build phase: 12 tiles per match (4 per round), drawn from this pool with all four regions represented each match. The feedback line shows after EVERY drop, right or wrong — each one teaches the correct answer no matter what the student guessed. Tricky-on-purpose items are marked ⚠️.
 
-(Assumption noted: I added two fact-tiles to Mountains & Basins and two to North Central Plains so no region has fewer than 6 items; the pool totals exactly 28 — 7 / 6 / 6 / 9.)
+(Assumption noted: I added two fact-tiles to Mountains & Basins and two to North Central Plains so no region has fewer than 6 items; the pool totals exactly 28 — 7 / 6 / 6 / 9 as first written; Dallas moved from Coastal to North Central on 2026-12-19, so it is now 7 / 6 / 7 / 8.)
 
 | Label | Region | Feedback |
 |---|---|---|
@@ -89,6 +89,7 @@ Rules for the build phase: 12 tiles per match (4 per round), drawn from this poo
 | Cotton-and-Cattle Plains | Great Plains | Cotton fields and cattle cover the high, windy flats of the Great Plains. |
 | The Cap Rock | Great Plains | The Cap Rock is the steep edge of the Great Plains, where the high country drops off. |
 | Fort Worth | North Central Plains | Fort Worth is called "where the West begins" — the gateway to the North Central Plains. |
+| Dallas | North Central Plains | Dallas and Fort Worth are next-door neighbors, and both sit in the North Central Plains. |
 | Abilene | North Central Plains | Abilene grew up as a ranch and railroad town in the North Central Plains. |
 | Rolling Ranch Country | North Central Plains | Rolling hills and big ranches are the trademark of the North Central Plains. |
 | Brazos River | North Central Plains | The Brazos River rolls right through the heart of the North Central Plains. |
@@ -96,7 +97,6 @@ Rules for the build phase: 12 tiles per match (4 per round), drawn from this poo
 | Between Cap Rock and Prairie | North Central Plains | The North Central Plains sit between the Cap Rock to the west and the blackland prairie to the east. |
 | Houston | Coastal Plains | Houston, the biggest city in Texas, sits near the Gulf in the Coastal Plains. |
 | San Antonio | Coastal Plains | San Antonio lies in the Coastal Plains, the region where most Texans live. |
-| Dallas ⚠️ | Coastal Plains | Tricky one — Dallas sits on the blackland prairie, and the Coastal Plains reach that far up. |
 | Austin ⚠️ | Coastal Plains | Austin sits right near the Balcones line at the region's edge, but it counts as Coastal Plains. |
 | Corpus Christi | Coastal Plains | Corpus Christi sits right on the Gulf of Mexico, in the Coastal Plains. |
 | Gulf Beaches | Coastal Plains | Every Texas beach touches the Gulf, so the beaches all belong to the Coastal Plains. |
@@ -113,7 +113,7 @@ One card shows before each round. Each is a kicker/title plus exactly two teachi
 
 **Flash card 2 — before Round 2** (teaches the two trickiest regions: Coastal Plains and North Central Plains, where the border traps live)
 - Kicker: "Watch the tricky edge!"
-- Body: "The Coastal Plains reach farther than you think — the blackland prairie carries them all the way up to Dallas. The North Central Plains are the rolling ranch country next door, squeezed between the Cap Rock and that prairie."
+- Body: "Dallas and Fort Worth are next-door neighbors, and both sit in the North Central Plains — rolling ranch country squeezed between the Cap Rock and the prairie. The Coastal Plains start just to the east and south, so watch the border near Austin."
 
 **Flash card 3 — before Round 3** (teaches the remaining two: Great Plains and Mountains and Basins)
 - Kicker: "Now head west."
@@ -148,7 +148,7 @@ Three accuracy tiers (title + closer), map-themed. Accuracy = correct ÷ 12, fro
 
 **Trail Scout (42–74%)**
 - Title: "Trail Scout"
-- Closer: "You've got the shape of Texas in your head — most tiles found their home. A few border spots, like the sneaky Dallas trap, still need a second look. One more rush and you'll have the whole map cold."
+- Closer: "You've got the shape of Texas in your head — most tiles found their home. A few border spots, like the Austin edge, still need a second look. One more rush and you'll have the whole map cold."
 
 **Compass in Hand (< 42%)**
 - Title: "Compass in Hand"

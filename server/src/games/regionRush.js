@@ -97,9 +97,11 @@ const RAW_ITEMS = [
   { id: 'gp6', category: 'great_plains', icon: 'fact',   item: 'The Cap Rock',
     feedback: 'The Cap Rock is the steep edge of the Great Plains, where the high country drops off.' },
 
-  // ---- NORTH CENTRAL PLAINS (6 items) ----
+  // ---- NORTH CENTRAL PLAINS (7 items) ----
   { id: 'nc1', category: 'north_central_plains', icon: 'city',  item: 'Fort Worth',
     feedback: 'Fort Worth is called "where the West begins" — the gateway to the North Central Plains.' },
+  { id: 'nc7', category: 'north_central_plains', icon: 'city',  item: 'Dallas',
+    feedback: 'Dallas and Fort Worth are next-door neighbors, and both sit in the North Central Plains.' },
   { id: 'nc2', category: 'north_central_plains', icon: 'city',  item: 'Abilene',
     feedback: 'Abilene grew up as a ranch and railroad town in the North Central Plains.' },
   { id: 'nc3', category: 'north_central_plains', icon: 'fact',  item: 'Rolling Ranch Country',
@@ -111,13 +113,11 @@ const RAW_ITEMS = [
   { id: 'nc6', category: 'north_central_plains', icon: 'fact',  item: 'Between Cap Rock and Prairie',
     feedback: 'The North Central Plains sit between the Cap Rock to the west and the blackland prairie to the east.' },
 
-  // ---- COASTAL PLAINS (9 items) ----
+  // ---- COASTAL PLAINS (8 items) ----
   { id: 'cp1', category: 'coastal_plains', icon: 'city',  item: 'Houston',
     feedback: 'Houston, the biggest city in Texas, sits near the Gulf in the Coastal Plains.' },
   { id: 'cp2', category: 'coastal_plains', icon: 'city',  item: 'San Antonio',
     feedback: 'San Antonio lies in the Coastal Plains, the region where most Texans live.' },
-  { id: 'cp3', category: 'coastal_plains', icon: 'city',  item: 'Dallas',
-    feedback: 'Tricky one — Dallas sits on the blackland prairie, and the Coastal Plains reach that far up.' },
   { id: 'cp4', category: 'coastal_plains', icon: 'city',  item: 'Austin',
     feedback: `Austin sits right near the Balcones line at the region's edge, but it counts as Coastal Plains.` },
   { id: 'cp5', category: 'coastal_plains', icon: 'coast', item: 'Corpus Christi',
@@ -160,7 +160,7 @@ export const FLASH_CARDS = [
   },
   {
     title: 'Watch the tricky edge!', image: null,
-    event: 'The Coastal Plains reach farther than you think — the blackland prairie carries them all the way up to Dallas. The North Central Plains are the rolling ranch country next door, squeezed between the Cap Rock and that prairie.',
+    event: 'Dallas and Fort Worth are next-door neighbors, and both sit in the North Central Plains — rolling ranch country squeezed between the Cap Rock and the prairie. The Coastal Plains start just to the east and south, so watch the border near Austin.',
   },
   {
     title: 'Now head west.', image: null,
@@ -178,7 +178,7 @@ export const ENDINGS = {
   master: { key: 'master', title: 'Master Mapmaker',
     text: `You dropped tile after tile right where it belonged. You don't just know Texas cities — you know the land under them. Hand this student a blank map and stand back.` },
   scout: { key: 'scout', title: 'Trail Scout',
-    text: `You've got the shape of Texas in your head — most tiles found their home. A few border spots, like the sneaky Dallas trap, still need a second look. One more rush and you'll have the whole map cold.` },
+    text: `You've got the shape of Texas in your head — most tiles found their home. A few border spots, like the Austin edge, still need a second look. One more rush and you'll have the whole map cold.` },
   compass: { key: 'compass', title: 'Compass in Hand',
     text: `The map fought back this time — that's okay, every explorer starts somewhere. Reread the flash cards, then picture the four regions like puzzle pieces. Play again and watch your correct count climb.` },
 };
